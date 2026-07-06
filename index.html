@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<!-- Deklarasi tipe dokumen HTML5 -->
+<html lang="en">
+<!-- Elemen root HTML, bahasa halaman diset "en" (Inggris) meski konten campur Indonesia -->
+
+<head>
+    <meta charset="UTF-8"> <!-- Set encoding karakter UTF-8 agar simbol (★, ✓, ✉️) tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Wajib untuk tampilan responsive di HP/tablet -->
+    <title>BAD - Fashion </title> <!-- mengganti nama web -- Judul tab browser, diubah dari "NOIR - Fashion Forward" -->
+    <link rel="stylesheet" href="templatemo-noir-fashion.css"> <!-- Memuat file CSS eksternal untuk styling -->
+<!-- 
+TemplateMo 599 Noir Fashion
+https://templatemo.com/tm-599-noir-fashion
+--> <!-- Kredit template asli, wajib dipertahankan sesuai lisensi TemplateMo -->
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR (MENU ATAS) ============ -->
+    <!-- id="navbar" dipakai oleh JS untuk efek scroll (class .scrolled) & scroll spy -->
+    <nav id="navbar">
+        <div class="nav-container"> <!-- Wrapper flex: logo di kiri, menu di kanan -->
+            <a href="#home" class="logo-link"> <!-- Klik logo = scroll ke section Home -->
+                <svg class="logo-svg" viewBox="0 0 100 100">
+				<img src="images/logo.png" width="50px" height="50px"> <!-- mengganti logo -- Logo gambar custom menggantikan logo vector asli -->
+				
+				<!--
+                    Logo asli (vector SVG) dinonaktifkan dengan comment, BUKAN dihapus,
+                    supaya bisa dikembalikan lagi kalau perlu.
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff3366;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <polygon points="50,10 20,50 50,90 80,50" fill="none" stroke="url(#logoGrad)" stroke-width="3"/>
+                    <circle cx="50" cy="50" r="5" fill="url(#logoGrad)"/>
+                </svg>
+				-->
+                <span class="logo-text">BAD'S FASHION</span> <!-- mengganti text logo -- Nama brand ditampilkan di sebelah logo -->
+            </a>
+
+            <!-- Menu navigasi versi desktop -->
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li> <!-- class "active" default = section Home -->
+				<li class="dropdown">
+                <a href="#collections" class="nav-link dropdown-toggle">Collections <span class="dropdown-arrow">&#9662;</span></a>
+					<ul class="dropdown-menu">
+						<li><a href="#collections" data-category="all">Semua Koleksi</a></li>
+						<li><a href="#collections" data-category="women">Wanita</a></li>
+						<li><a href="#collections" data-category="men">Pria</a></li>
+						<li><a href="#collections" data-category="accessories">Aksesoris</a></li>
+						<li><a href="#collections" data-category="limited">Edisi terbatas</a></li>
+					</ul>
+				</li>
+				
+                <li><a href="#featured" class="nav-link">Featured</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Klik Disini</a></li> <!-- Tombol CTA (Call To Action) menonjol, style beda dari link biasa -->
+            </ul>
+
+            <!-- Ikon hamburger untuk menu mobile, ditangani JS (menuToggle) -->
+            <div class="menu-toggle" id="menuToggle">
+                <span></span> <!-- 3 garis horizontal yang jadi ikon "X" saat menu aktif (diatur via CSS) -->
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ MENU MOBILE (FULLSCREEN) ============ -->
+    <!-- Muncul/hilang lewat class "active", ditoggle oleh JS saat menuToggle diklik -->
+    <div class="mobile-nav" id="mobileNav">
+        <ul class="mobile-nav-links">
+            <li><a href="#home">Home</a></li>
+			<li class="mobile-dropdown">
+				<div class="mobile-dropdown-header">
+					<a href="#collections">Collections</a>
+					<button type="button" class="mobile-dropdown-toggle" aria-label="Buka submenu collections">&#9662;</button>
+					</div>
+					<ul class="mobile-submenu">
+						<li><a href="#collections" data-category="all">semua koleksi</a></li>
+						<li><a href="#collections" data-category="women">Wanita</a></li>
+						<li><a href="#collections" data-category="men">Pria</a></li>
+						<li><a href="#collections" data-category="accessories">Aksesoris</a></li>
+						<li><a href="#collections" data-category="limited">Edisi Terbataas</a></li>
+					</ul>
+				</li>
+					
+				<li><a href="#featured">Featured</a></li>
+				<li><a href="#contact">Contact</a></li>
+			</ul>
+		</div>
+
+    <!-- ============ SECTION: HERO (BANNER UTAMA) ============ -->
+    <section class="hero" id="home"> <!-- id="home" jadi target link navbar #home -->
+        <div class="hero-bg"></div> <!-- Layer background dekoratif (gradient animasi, diatur di CSS) -->
+
+        <div class="hero-container"> <!-- Grid 2 kolom: kiri teks, kanan gambar -->
+
+            <!-- Kolom kiri: teks promosi -->
+            <div class="hero-left">
+                <div class="hero-badge">New Collection 2026</div> <!-- Label kecil di atas judul -->
+
+                <h1 class="hero-title"> <!-- Judul besar, tiap baris dibungkus span utk animasi terpisah -->
+                    <span class="line"><span>Level</span></span>
+                    <span class="line"><span>Up<span class="accent">Your</span></span></span> <!-- "Your" diberi warna aksen beda -->
+                    <span class="line"><span>Style</span></span>
+                </h1>
+
+                <p class="hero-description">
+                    Setiap orang punya karakter unik. Biarkan pakaianmu menceritakannya. 
+					Saatnya level up your style dan tunjukkan versi terbaik dirimu kepada dunia.
+                    <!-- Deskripsi diterjemahkan ke Bahasa Indonesia dari versi asli (Inggris) -->
+                </p>
+
+                <!-- Statistik singkat toko (angka + label) -->
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">600+</span>
+                        <span class="stat-label">Exclusive Pieces</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">60H</span> <!-- 60 jam pengiriman -->
+                        <span class="stat-label">Fast Delivery</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Sustainable</span>
+                    </div>
+                </div>
+
+                <!-- Tombol aksi utama -->
+                <div class="cta-group">
+                    <a href="#collections" class="cta-button primary">Explore Collection</a> <!-- scroll ke section produk -->
+                    <a href="#featured" class="cta-button outline">Watch Runway</a> <!-- scroll ke section featured -->
+                </div>
+            </div>
+
+            <!-- Kolom kanan: carousel gambar model -->
+            <div class="hero-right">
+                <div class="hero-image-wrapper">
+                    <!-- class "hero-carousel" jadi target JS (auto slide tiap 4 detik) -->
+                    <div class="hero-carousel">
+                        <div class="carousel-slide active"> <!-- Slide pertama, class "active" = default tampil -->
+                            <img src="images/cover1.jpg" alt="Fashion Model 1">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="images/cover2.jpg" alt="Fashion Model 2">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="images/cover3.jpg" alt="Fashion Model 3">
+                        </div>
+                        <div class="carousel-overlay"></div> <!-- Gradient gelap di atas gambar agar teks/indicator kebaca -->
+
+                        <!-- Titik-titik navigasi manual carousel, data-slide dipakai JS untuk tahu index slide -->
+                        <div class="carousel-indicators">
+                            <span class="indicator active" data-slide="0"></span>
+                            <span class="indicator" data-slide="1"></span>
+                            <span class="indicator" data-slide="2"></span>
+                        </div>
+                    </div>
+
+                    <!-- Label mengambang di atas gambar (posisi diatur CSS: absolute) -->
+                    <div class="floating-tags">
+                        <div class="tag">Edisi Terbatas</div>
+                        <div class="tag">Kerajinan Tangan</div>
+                        <div class="tag">Kualitas Terbaik</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indikator "scroll ke bawah" di dasar hero, biasanya animasi bouncing via CSS -->
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- ============ SECTION: COLLECTIONS (GRID PRODUK) ============ -->
+    <section class="collections" id="collections">
+        <div class="section-header">
+            <h2 class="section-title">Koleksi Kami</h2>
+            <p class="section-subtitle">Discover our curated selection</p>
+        </div>
+        
+        <!-- Tombol filter kategori. data-category dibaca JS untuk filter kartu produk -->
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="all">Semua</button> <!-- default aktif, tampilkan semua -->
+            <button class="tab-btn" data-category="women">Wanita</button>
+            <button class="tab-btn" data-category="men">Pria</button>
+            <button class="tab-btn" data-category="accessories">Aksesoris</button>
+            <button class="tab-btn" data-category="limited">Edisi Terbatas</button>
+        </div>
+
+        <!-- Grid kartu produk. Tiap .collection-card punya data-category sesuai kategorinya -->
+        <div class="grid" id="collectionsGrid">
+            <div class="collection-card" data-category="women">
+                <div class="collection-thumbnail">
+                    <img src="images/urban-edge.jpg" alt="Midi Dress">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">Baru</span> <!-- Label kecil di pojok kartu -->
+                    <h3 class="card-title">Kotak Midi</h3>
+                    <p class="card-subtitle">Yellow Midi Dress</p>
+                    <p class="card-price">IDR 299.000</p>
+                </div>
+            </div>
+
+            <div class="collection-card" data-category="limited">
+                <div class="collection-thumbnail">
+                    <img src="images/midnight-luxe.jpg" alt="Midnight Luxe Limited Edition">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">Terbatas</span>
+                    <h3 class="card-title">Sunflow Luxury</h3>
+                    <p class="card-subtitle">Edisi Exclusive</p>
+                    <p class="card-price">IDR 900.000</p>
+                </div>
+            </div>
+
+            <div class="collection-card" data-category="men">
+                <div class="collection-thumbnail">
+                    <img src="images/neo-classic.jpg" alt="cassual fashion">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">Bestseller</span>
+                    <h3 class="card-title">Green Casual</h3>
+                    <p class="card-subtitle">Pria terlaris</p>
+                    <p class="card-price">IDR 399.000</p>
+                </div>
+            </div>
+			<div class="collection-card" data-category="accessories">
+                <div class="collection-thumbnail">
+                    <img src="images/accent-pieces.jpg" alt="Tas Pria">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">Trending</span>
+                    <h3 class="card-title">Tas Pria</h3>
+                    <p class="card-subtitle">Tas</p>
+                    <p class="card-price">IDR 149.000</p>
+                </div>
+            </div>
+            <div class="collection-card" data-category="women">
+                <div class="collection-thumbnail">
+                    <img src="images/spring-bloom.jpg" alt="Spring Bloom Women's Spring">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">Pre-Order</span>
+                    <h3 class="card-title">Spring Polka</h3>
+                    <p class="card-subtitle">Spring Edition</p>
+                    <p class="card-price">IDR 500.000</p>
+                </div>
+            </div>
+            <div class="collection-card" data-category="men">
+                <div class="collection-thumbnail">
+                    <img src="images/street-rebel.jpg" alt="Street Rebel Men's Streetwear">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">Hot</span>
+                    <h3 class="card-title">Brown Style</h3>
+                    <p class="card-subtitle">Men's Streetwear</p>
+                    <p class="card-price">IDR 199.000</p>
+                </div>
+            </div>
+            <div class="collection-card" data-category="limited">
+                <div class="collection-thumbnail">
+                    <img src="images/avant-garde.jpg" alt="Avant Garde Art Meets Fashion">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">Exclusive</span>
+                    <h3 class="card-title">casual couple</h3>
+                    <p class="card-subtitle">Art Meets Fashion</p>
+                    <p class="card-price">IDR 1.299.000</p>
+                </div>
+            </div>
+            <div class="collection-card" data-category="accessories">
+                <div class="collection-thumbnail">
+                    <img src="images/minimal-chic.jpg" alt="Minimal Chic Timeless Accessories">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">Tas Pria</span>
+                    <h3 class="card-title">Black Proxy</h3>
+                    <p class="card-subtitle">Timeless Accessories</p>
+                    <p class="card-price">IDR 289.000</p>
+                </div>
+            </div>
+        </div>
+            <!-- Catatan: kartu produk lain (accessories, dst) mengikuti pola yang sama;
+                 tinggal duplikasi block .collection-card dan ganti data-category, gambar, dan teksnya -->
+        </div>
+    </section>
+
+    <!-- ============ SECTION: FEATURED + TESTIMONIALS ============ -->
+     <div class="testimonials">
+                <div class="testimonials-header">
+                    <h3>What Our Customers Say</h3>
+                    <p class="section-subtitle">Real stories from fashion enthusiasts</p>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <div class="testimonial-quote">
+                            "NOIR has completely transformed my wardrobe. The quality and attention to detail is unmatched. Every piece feels like a work of art."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">S</div>
+                            <div class="author-info">
+                                <h4>Sarah</h4>
+                                <p>Fashion Blogger</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <div class="testimonial-quote">
+                            "The sustainable approach combined with luxury design is exactly what I was looking for. NOIR proves you don't have to compromise."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">M</div>
+                            <div class="author-info">
+                                <h4>Riana</h4>
+                                <p>Creative Director</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <div class="testimonial-quote">
+                            "I've been a customer for three years now, and each collection keeps exceeding my expectations. The fit and quality are consistently outstanding."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">A</div>
+                            <div class="author-info">
+                                <h4>Lili</h4>
+                                <p>Entrepreneur</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ SECTION: CONTACT (FORM + INFO TOKO) ============ -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-header">
+                <h2 class="section-title">Klik disini</h2>
+                <p class="section-subtitle">We'd love to hear from you</p>
+            </div>
+            
+            <div class="contact-content"> <!-- Diamati oleh IntersectionObserver di JS untuk animasi fadeInUp -->
+
+                <!-- Form kontak, id "contactForm" ditangkap JS untuk handle submit -->
+                <div class="contact-form-wrapper">
+                    <form id="contactForm">
+                        <div class="form-row"> <!-- 2 input sejajar (nama depan & belakang) -->
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" placeholder="Nama Depan" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" placeholder="Nama Belakang" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="badfashion@gmail.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="How can we help?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us more about your inquiry..." required></textarea>
+                        </div>
+                        <!-- Tombol submit, class "form-submit" ditangkap JS untuk animasi "Sending..." -->
+                        <button type="submit" class="form-submit">Send Message</button>
+                    </form>
+                </div>
+                
+                <!-- Info kontak toko (statis, tidak diproses JS) -->
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-content">
+                            <h3>Silakan Datang Ke Toko Kami</h3>
+                            <p>234 Fashion Vanue<br>
+                            Jawa Tengah, Semarang 6789<br>
+                            Siam District</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-content">
+                            <h3>Call Us</h3>
+                            <p>Main: <a href="tel:+628769067567">+62 876 9067 567</a><br> <!-- href tel: agar bisa langsung telepon dari HP -->
+                            Support: <a href="tel:+628131296568">+62 813 1296 568</a><br>
+                            Senin-Jumat, 09.00-06.00 WIB</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-content">
+                            <h3>Email Us</h3>
+                            <p>General: <a href="mailto:hello@bad.fashion">hello@bad.fashion</a><br> <!-- href mailto: buka aplikasi email -->
+                            Support: <a href="mailto:support@bad.fashion">support@bad.fashion</a><br>
+                            Press: <a href="mailto:press@bad.fashion">press@bad.fashion</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section peta: DIGANTI dari embed Google Maps (versi asli) jadi embed video YouTube -->
+            <div class="map-section">
+                <div class="map-container">
+                    <iframe
+                        src="https://www.youtube.com/embed/zgovnOsxnR4?si=uEPx4BOLajhnxFi1"
+                        title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- ============ FOOTER ============ -->
+            <footer>
+                <div class="footer-content"> <!-- Grid 4 kolom: brand + 3 kolom link -->
+                    <div class="footer-brand">
+                        <h3>BAD'S FASHION</h3> <!-- Catatan: masih "NOIR", sebaiknya diganti "BAD'S FASHION" agar konsisten dengan navbar -->
+                        <p>Redefining fashion with bold designs, sustainable practices, and uncompromising quality. Join us in creating the future of style.</p>
+                        <div class="social-links">
+                            <!-- href="#" = placeholder, belum di-link ke akun sosmed asli -->
+                            <a href="#" class="social-link">B</a>
+                            <a href="#" class="social-link">A</a>
+                            <a href="#" class="social-link">D</a>
+                            <a href="#" class="social-link">'S</a>
+                            <!-- Icon sosial media diganti jadi huruf inisial "BAD'S" -->
+                        </div>
+                    </div>
+                    <div class="footer-link-row">
+						<div class="footer-column">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="#">New Arrivals</a></li>
+                            <li><a href="#">Women</a></li>
+                            <li><a href="#">Men</a></li>
+                            <li><a href="#">Accessories</a></li>
+                            <li><a href="#">Sale</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Size Guide</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Returns</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                            <li><a href="#">Terms</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom"> <!-- Baris paling bawah: copyright + metode pembayaran -->
+                    <p>&copy; 2026 BAD. All rights reserved. | Designed by Kel 10</p>
+                    <div class="payment-methods">
+                        <div class="payment-icon">BCA</div>
+                        <div class="payment-icon">Dana</div>
+                        <div class="payment-icon">Mandiri</div>
+                        <div class="payment-icon">SPAY</div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Script JS diletakkan di akhir body agar seluruh elemen HTML di atas sudah ke-render
+         dulu sebelum JS mencoba mengambil (querySelector) elemen-elemen tersebut -->
+    <script src="templatemo-noir-scripts.js"></script>
+</body>
+</html>
